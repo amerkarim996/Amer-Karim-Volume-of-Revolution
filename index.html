@@ -79,7 +79,7 @@
       <div class="cell"><div class="k">تكامل عددي</div><div class="v" id="n1o">-</div></div>
       <div class="cell"><div class="k">الفرق</div><div class="v" id="d1o">-</div></div>
     </div>
-    <div class="msg" id="m1"></div>
+    <div class="msg" id="msg1"></div>
   </section>
 
   <section class="card">
@@ -99,7 +99,7 @@
       <div class="cell"><div class="k">تكامل عددي</div><div class="v" id="n2o">-</div></div>
       <div class="cell"><div class="k">الفرق</div><div class="v" id="d2o">-</div></div>
     </div>
-    <div class="msg" id="m2"></div>
+    <div class="msg" id="msg2"></div>
   </section>
 
   <section class="card">
@@ -118,7 +118,7 @@
       <div class="cell"><div class="k">تكامل عددي</div><div class="v" id="n3o">-</div></div>
       <div class="cell"><div class="k">الفرق</div><div class="v" id="d3o">-</div></div>
     </div>
-    <div class="msg" id="m3"></div>
+    <div class="msg" id="msg3"></div>
   </section>
 </main>
 
@@ -126,7 +126,7 @@
   كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
 </footer>
 
-<script src="lib.js?v=20261212"></script>
+<script src="lib.js?v=20261212b"></script>
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
@@ -151,21 +151,21 @@
       $('v1o').innerHTML = '<b>' + fmt(r.value) + '</b>';
       $('n1o').textContent = fmt(r.numeric);
       $('d1o').textContent = fmt(r.diff);
-      note('m1', 'نصف القطر من ' + iso(fmt(r.radius1)) + ' لـ ' + iso(fmt(r.radius2)) + '، والحجم ' + iso(fmt(r.value)) + ' والتكامل العددي ' + iso(fmt(r.numeric)) + '.');
-    } catch (e) { clear(['r1o', 'r2o', 'v1o', 'n1o', 'd1o'], 'm1', e); }
+      note('msg1', 'نصف القطر من ' + iso(fmt(r.radius1)) + ' لـ ' + iso(fmt(r.radius2)) + '، والحجم ' + iso(fmt(r.value)) + ' والتكامل العددي ' + iso(fmt(r.numeric)) + '.');
+    } catch (e) { clear(['r1o', 'r2o', 'v1o', 'n1o', 'd1o'], 'msg1', e); }
   }
 
   function run2() {
     try {
-      var r = Revolution.frustum(Number($('m2').value), Number($('c2').value), Number($('x12').value), Number($('x22').value));
+      var r = Revolution.frustum(Number($('msg2').value), Number($('c2').value), Number($('x12').value), Number($('x22').value));
       $('r3o').textContent = fmt(r.radius1);
       $('r4o').textContent = fmt(r.radius2);
       $('v2o').innerHTML = '<b>' + fmt(r.value) + '</b>';
       $('n2o').textContent = fmt(r.numeric);
       $('d2o').textContent = fmt(r.diff);
       var kind = (r.radius1 === 0 || r.radius2 === 0) ? 'مخروط' : (r.radius1 === r.radius2 ? 'أسطوانة' : 'مخروط ناقص');
-      note('m2', kind + ': نصف القطر من ' + iso(fmt(r.radius1)) + ' لـ ' + iso(fmt(r.radius2)) + ' على ارتفاع ' + iso(fmt(r.height)) + '، والحجم ' + iso(fmt(r.value)) + '.');
-    } catch (e) { clear(['r3o', 'r4o', 'v2o', 'n2o', 'd2o'], 'm2', e); }
+      note('msg2', kind + ': نصف القطر من ' + iso(fmt(r.radius1)) + ' لـ ' + iso(fmt(r.radius2)) + ' على ارتفاع ' + iso(fmt(r.height)) + '، والحجم ' + iso(fmt(r.value)) + '.');
+    } catch (e) { clear(['r3o', 'r4o', 'v2o', 'n2o', 'd2o'], 'msg2', e); }
   }
 
   function run3() {
@@ -176,12 +176,12 @@
       $('v3o').innerHTML = '<b>' + fmt(r.value) + '</b>';
       $('n3o').textContent = fmt(r.numeric);
       $('d3o').textContent = fmt(r.diff);
-      note('m3', 'من ' + iso('x = ' + fmt(r.radius1)) + ' لـ ' + iso('x = ' + fmt(r.radius2)) + '، والحجم ' + iso(fmt(r.value)) + ' والتكامل العددي ' + iso(fmt(r.numeric)) + '.');
-    } catch (e) { clear(['r5o', 'r6o', 'v3o', 'n3o', 'd3o'], 'm3', e); }
+      note('msg3', 'من ' + iso('x = ' + fmt(r.radius1)) + ' لـ ' + iso('x = ' + fmt(r.radius2)) + '، والحجم ' + iso(fmt(r.value)) + ' والتكامل العددي ' + iso(fmt(r.numeric)) + '.');
+    } catch (e) { clear(['r5o', 'r6o', 'v3o', 'n3o', 'd3o'], 'msg3', e); }
   }
 
   function all() { run1(); run2(); run3(); }
-  ['a1', 'b1', 'c1', 'x11', 'x21', 'm2', 'c2', 'x12', 'x22', 'a3', 'x13', 'x23'].forEach(function (id) { $(id).addEventListener('input', all); });
+  ['a1', 'b1', 'c1', 'x11', 'x21', 'msg2', 'c2', 'x12', 'x22', 'a3', 'x13', 'x23'].forEach(function (id) { $(id).addEventListener('input', all); });
   all();
 })();
 </script>
