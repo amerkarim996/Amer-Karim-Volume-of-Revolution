@@ -75,7 +75,7 @@ test('every analytic volume agrees with the numerical integral', () => {
 test('the four refusals carry their Arabic messages', () => {
   assert.throws(() => R.frustum(1, 0, 2, 2), /الحدين لازم يكونوا مختلفين/);
   assert.throws(() => R.frustum(1, 0, 3, 2), /الحد الأعلى لازم يكون أكبر من الحد الأدنى/);
-  assert.throws(() => R.shellQuadratic(1, -1, 2), /طريقة الأصداف هنا محتاجة الحدين موجبين/);
+  assert.throws(() => R.shellQuadratic(1, -1, 2), /يجب ألا يقل الحد الأدنى عن صفر/);
   assert.throws(() => R.diskQuadratic(1, 0, 0, 0, 'x'), /قيمة غير صالحة/);
 });
 
@@ -111,4 +111,29 @@ test('the page loads the same library and does not integrate itself', () => {
   assert.match(page, /Revolution\.shellQuadratic/);
   assert.doesNotMatch(page, /Math\.PI/);
   assert.doesNotMatch(page, /simpson/i);
+});
+
+test('radii and physical volumes are non-negative below the axis', () => {
+  near(R.shellQuadratic(-2, 1, 2).value, 15 * Math.PI);
+  const d = R.diskQuadratic(-1, 0, 0, 1, 2);
+  assert.equal(d.radius1, 1);
+  assert.equal(d.radius2, 4);
+  near(d.value, 31 * Math.PI / 5);
+  const f = R.frustum(0, -2, 0, 3);
+  assert.equal(f.radius1, 2);
+  assert.equal(f.kind, 'أسطوانة');
+  near(f.value, 12 * Math.PI);
+});
+
+test('a line crossing the axis forms two cones even if their radii match', () => {
+  const r = R.frustum(1, -1, 0, 2);
+  near(r.value, 2 * Math.PI / 3);
+  near(r.diff, 0);
+  assert.equal(r.radius1, 1);
+  assert.equal(r.radius2, 1);
+  assert.equal(r.kind, 'مخروطان يلتقيان عند الرأس');
+});
+
+test('overflow is reported instead of returning a non-finite volume', () => {
+  assert.throws(() => R.shellQuadratic(1, 1, 1e100), /خارج نطاق الحساب العددي/);
 });

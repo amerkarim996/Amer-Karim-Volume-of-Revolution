@@ -7,10 +7,10 @@ A curve turned about the x axis, a line turned into a cone, a frustum or a cylin
 ## What it does
 
 1. **A quadratic about the x axis.** `V = π ∫ y² dx` for `y = a x² + b x + c`, with the square expanded term by term. `y = x²` over 0 to 1 gives `π/5`.
-2. **A line about the x axis.** The same integral for `y = m x + c`, which is the cone when the line starts at zero, the frustum when it does not, and the cylinder when `m = 0`. All three come out of one formula, so a student can see they are the same rule.
-3. **A shell about the y axis.** `V = 2π ∫ x y dx` for `y = a x²`, the method that turns the same curve round the other axis.
+2. **A line about the x axis.** The same integral for `y = m x + c`, which is the cone when the line starts at zero, the frustum when it does not, and the cylinder when `m = 0`. The same disk integral also covers a line that crosses the axis, where it gives two cones meeting at their tips.
+3. **A shell about the y axis.** `V = 2π ∫ x |y| dx` for `y = a x²`, the method that turns the same curve round the other axis.
 
-Each card reports the radius at each limit, the volume, a numerical integral of the same integrand, and the difference between them.
+Each card reports the non-negative radius at each limit, the volume, a numerical integral of the same integrand, and the difference between them.
 
 Refused in Arabic: two identical limits, a lower limit above the upper one, a negative lower limit in the shell method, and a non-numeric input.
 
@@ -31,7 +31,7 @@ Revolution.shellQuadratic(1, 0, 1).value   // 1.5708 (π/2)
 npm test
 ```
 
-Thirteen tests with the built-in `node:test` runner: the cylinder, the cone and the frustum, `π/5` for `y = x²`, the straight line agreeing whether it goes through the disk formula or the frustum one, the full quadratic keeping every term of the square, the radii at the limits, the two shell cases, every analytic volume against the numerical integral, four refusals with their Arabic messages, the step-count refusal, the library in a bare `vm` context, and the page loading that same library without carrying `π` itself.
+The 17 tests cover familiar solids, checks against numerical integration, curves below the axis, lines crossing the axis, invalid bounds, overflow, and the browser loading the tested library.
 
 CI runs the suite on Node 18, 20 and 22 on every push.
 

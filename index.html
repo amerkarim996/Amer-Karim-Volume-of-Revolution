@@ -84,8 +84,8 @@
 
   <section class="card">
     <h2>٢. خط مستقيم حوالين محور x</h2>
-    <p class="formula ltr">V = π ∫ (m x + c)² dx = (π h / 3)(r₁² + r₁r₂ + r₂²)</p>
-    <p class="hint">نفس القانون بيدّي أسطوانة لو <span class="ltr">m = 0</span>، ومخروط لو الخط بيبدأ من المحور، ومخروط ناقص بين الاتنين.</p>
+    <p class="formula ltr">V = π ∫ (m x + c)² dx</p>
+    <p class="hint">ينتج عن الخط أسطوانة أو مخروط أو مخروط ناقص. إذا قطع الخط المحور داخل الفترة، ينتج مخروطان يلتقيان عند الرأس.</p>
     <div class="row">
       <span class="field"><label for="m2">m</label><input type="number" id="m2" value="1" step="1"></span>
       <span class="field"><label for="c2">c</label><input type="number" id="c2" value="0" step="1"></span>
@@ -104,7 +104,7 @@
 
   <section class="card">
     <h2>٣. طريقة الأصداف حوالين محور y</h2>
-    <p class="formula ltr">V = 2π ∫ x y dx , y = a x²</p>
+    <p class="formula ltr">V = 2π ∫ x |y| dx , y = a x²</p>
     <p class="hint">نفس المنحنى بيلف حوالين المحور الرأسي، فبنكامل نصف القطر في الارتفاع.</p>
     <div class="row">
       <span class="field"><label for="a3">a</label><input type="number" id="a3" value="1" step="1"></span>
@@ -126,7 +126,7 @@
   كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
 </footer>
 
-<script src="lib.js?v=20261212b"></script>
+<script src="lib.js?v=20261212c"></script>
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
@@ -163,8 +163,7 @@
       $('v2o').innerHTML = '<b>' + fmt(r.value) + '</b>';
       $('n2o').textContent = fmt(r.numeric);
       $('d2o').textContent = fmt(r.diff);
-      var kind = (r.radius1 === 0 || r.radius2 === 0) ? 'مخروط' : (r.radius1 === r.radius2 ? 'أسطوانة' : 'مخروط ناقص');
-      note('msg2', kind + ': نصف القطر من ' + iso(fmt(r.radius1)) + ' لـ ' + iso(fmt(r.radius2)) + ' على ارتفاع ' + iso(fmt(r.height)) + '، والحجم ' + iso(fmt(r.value)) + '.');
+      note('msg2', r.kind + ': نصف القطر من ' + iso(fmt(r.radius1)) + ' لـ ' + iso(fmt(r.radius2)) + ' على ارتفاع ' + iso(fmt(r.height)) + '، والحجم ' + iso(fmt(r.value)) + '.');
     } catch (e) { clear(['r3o', 'r4o', 'v2o', 'n2o', 'd2o'], 'msg2', e); }
   }
 
