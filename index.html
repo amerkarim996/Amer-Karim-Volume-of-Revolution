@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · حجم الجسم الدوراني</title>
+<meta name="description" content="حجم الجسم الناتج من دوران منحنى: القرص حول محور x، والخط اللي بيدّي مخروط أو مخروط ناقص أو أسطوانة، وطريقة الأصداف حول محور y، مع تحقق عددي.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#46405a; --dim:#847e97; --indigo:#5b6fc4; --rose:#b96b8e; --line:rgba(160,155,190,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #e6e9fb 0%, rgba(230,233,251,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #fbe6ef 0%, rgba(251,230,239,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #eef7fb 0%, rgba(238,247,251,0) 65%),
+      linear-gradient(180deg, #fcfdff 0%, #f7f5fd 52%, #f4f9fd 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:900px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--indigo); }
+  .sub { margin:0 auto; max-width:700px; color:var(--dim); font-size:14.5px; }
+  main { max-width:900px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(120,130,175,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .formula { margin:0 0 4px; color:var(--rose); font-size:15px; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; width:104px; direction:ltr; text-align:left;
+  }
+  input[type=number]:focus { outline:2px solid rgba(91,111,196,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:680px) { .out.five { grid-template-columns:repeat(5,1fr); } .out.four { grid-template-columns:repeat(4,1fr); } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:16.5px; color:#4d5470; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--indigo); font-weight:600; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#5f8f74; }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:88px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· حجم الجسم الدوراني</span></h1>
+  <p class="sub">المنحنى لما بيلف حوالين محور، بيولّد جسم صلب. الصفحة بتحسب حجمه بالتكامل، وبتأكد الناتج بتكامل عددي على نفس الدالة.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. قطع مكافئ حوالين محور x</h2>
+    <p class="formula ltr">V = π ∫ y² dx , y = a x² + b x + c</p>
+    <p class="hint">القوس بيتفك تربيع كامل، وكل حد بيتكامل لوحده.</p>
+    <div class="row">
+      <span class="field"><label for="a1">a</label><input type="number" id="a1" value="1" step="1"></span>
+      <span class="field"><label for="b1">b</label><input type="number" id="b1" value="0" step="1"></span>
+      <span class="field"><label for="c1">c</label><input type="number" id="c1" value="0" step="1"></span>
+      <span class="field"><label for="x11">x₁</label><input type="number" id="x11" value="0" step="1"></span>
+      <span class="field"><label for="x21">x₂</label><input type="number" id="x21" value="1" step="1"></span>
+    </div>
+    <div class="out five">
+      <div class="cell"><div class="k">نصف القطر عند x₁</div><div class="v" id="r1o">-</div></div>
+      <div class="cell"><div class="k">نصف القطر عند x₂</div><div class="v" id="r2o">-</div></div>
+      <div class="cell"><div class="k">الحجم</div><div class="v" id="v1o">-</div></div>
+      <div class="cell"><div class="k">تكامل عددي</div><div class="v" id="n1o">-</div></div>
+      <div class="cell"><div class="k">الفرق</div><div class="v" id="d1o">-</div></div>
+    </div>
+    <div class="msg" id="m1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. خط مستقيم حوالين محور x</h2>
+    <p class="formula ltr">V = π ∫ (m x + c)² dx = (π h / 3)(r₁² + r₁r₂ + r₂²)</p>
+    <p class="hint">نفس القانون بيدّي أسطوانة لو <span class="ltr">m = 0</span>، ومخروط لو الخط بيبدأ من المحور، ومخروط ناقص بين الاتنين.</p>
+    <div class="row">
+      <span class="field"><label for="m2">m</label><input type="number" id="m2" value="1" step="1"></span>
+      <span class="field"><label for="c2">c</label><input type="number" id="c2" value="0" step="1"></span>
+      <span class="field"><label for="x12">x₁</label><input type="number" id="x12" value="0" step="1"></span>
+      <span class="field"><label for="x22">x₂</label><input type="number" id="x22" value="2" step="1"></span>
+    </div>
+    <div class="out five">
+      <div class="cell"><div class="k">r₁</div><div class="v" id="r3o">-</div></div>
+      <div class="cell"><div class="k">r₂</div><div class="v" id="r4o">-</div></div>
+      <div class="cell"><div class="k">الحجم</div><div class="v" id="v2o">-</div></div>
+      <div class="cell"><div class="k">تكامل عددي</div><div class="v" id="n2o">-</div></div>
+      <div class="cell"><div class="k">الفرق</div><div class="v" id="d2o">-</div></div>
+    </div>
+    <div class="msg" id="m2"></div>
+  </section>
+
+  <section class="card">
+    <h2>٣. طريقة الأصداف حوالين محور y</h2>
+    <p class="formula ltr">V = 2π ∫ x y dx , y = a x²</p>
+    <p class="hint">نفس المنحنى بيلف حوالين المحور الرأسي، فبنكامل نصف القطر في الارتفاع.</p>
+    <div class="row">
+      <span class="field"><label for="a3">a</label><input type="number" id="a3" value="1" step="1"></span>
+      <span class="field"><label for="x13">x₁</label><input type="number" id="x13" value="0" step="1"></span>
+      <span class="field"><label for="x23">x₂</label><input type="number" id="x23" value="1" step="1"></span>
+    </div>
+    <div class="out five">
+      <div class="cell"><div class="k">نصف القطر عند x₁</div><div class="v" id="r5o">-</div></div>
+      <div class="cell"><div class="k">نصف القطر عند x₂</div><div class="v" id="r6o">-</div></div>
+      <div class="cell"><div class="k">الحجم</div><div class="v" id="v3o">-</div></div>
+      <div class="cell"><div class="k">تكامل عددي</div><div class="v" id="n3o">-</div></div>
+      <div class="cell"><div class="k">الفرق</div><div class="v" id="d3o">-</div></div>
+    </div>
+    <div class="msg" id="m3"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (Object.is(v, -0)) v = 0;
+    if (v === 0) return '0';
+    if (Math.abs(v) >= 1e7 || Math.abs(v) < 1e-4) return v.toExponential(3);
+    return String(Number(v.toPrecision(6)));
+  }
+  function clear(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function note(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  function run1() {
+    try {
+      var r = Revolution.diskQuadratic(Number($('a1').value), Number($('b1').value), Number($('c1').value), Number($('x11').value), Number($('x21').value));
+      $('r1o').textContent = fmt(r.radius1);
+      $('r2o').textContent = fmt(r.radius2);
+      $('v1o').innerHTML = '<b>' + fmt(r.value) + '</b>';
+      $('n1o').textContent = fmt(r.numeric);
+      $('d1o').textContent = fmt(r.diff);
+      note('m1', 'نصف القطر من ' + iso(fmt(r.radius1)) + ' لـ ' + iso(fmt(r.radius2)) + '، والحجم ' + iso(fmt(r.value)) + ' والتكامل العددي ' + iso(fmt(r.numeric)) + '.');
+    } catch (e) { clear(['r1o', 'r2o', 'v1o', 'n1o', 'd1o'], 'm1', e); }
+  }
+
+  function run2() {
+    try {
+      var r = Revolution.frustum(Number($('m2').value), Number($('c2').value), Number($('x12').value), Number($('x22').value));
+      $('r3o').textContent = fmt(r.radius1);
+      $('r4o').textContent = fmt(r.radius2);
+      $('v2o').innerHTML = '<b>' + fmt(r.value) + '</b>';
+      $('n2o').textContent = fmt(r.numeric);
+      $('d2o').textContent = fmt(r.diff);
+      var kind = (r.radius1 === 0 || r.radius2 === 0) ? 'مخروط' : (r.radius1 === r.radius2 ? 'أسطوانة' : 'مخروط ناقص');
+      note('m2', kind + ': نصف القطر من ' + iso(fmt(r.radius1)) + ' لـ ' + iso(fmt(r.radius2)) + ' على ارتفاع ' + iso(fmt(r.height)) + '، والحجم ' + iso(fmt(r.value)) + '.');
+    } catch (e) { clear(['r3o', 'r4o', 'v2o', 'n2o', 'd2o'], 'm2', e); }
+  }
+
+  function run3() {
+    try {
+      var r = Revolution.shellQuadratic(Number($('a3').value), Number($('x13').value), Number($('x23').value));
+      $('r5o').textContent = fmt(r.radius1);
+      $('r6o').textContent = fmt(r.radius2);
+      $('v3o').innerHTML = '<b>' + fmt(r.value) + '</b>';
+      $('n3o').textContent = fmt(r.numeric);
+      $('d3o').textContent = fmt(r.diff);
+      note('m3', 'من ' + iso('x = ' + fmt(r.radius1)) + ' لـ ' + iso('x = ' + fmt(r.radius2)) + '، والحجم ' + iso(fmt(r.value)) + ' والتكامل العددي ' + iso(fmt(r.numeric)) + '.');
+    } catch (e) { clear(['r5o', 'r6o', 'v3o', 'n3o', 'd3o'], 'm3', e); }
+  }
+
+  function all() { run1(); run2(); run3(); }
+  ['a1', 'b1', 'c1', 'x11', 'x21', 'm2', 'c2', 'x12', 'x22', 'a3', 'x13', 'x23'].forEach(function (id) { $(id).addEventListener('input', all); });
+  all();
+})();
+</script>
+</body>
+</html>
