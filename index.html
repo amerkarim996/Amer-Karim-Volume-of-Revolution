@@ -157,7 +157,7 @@
 
   function run2() {
     try {
-      var r = Revolution.frustum(Number($('msg2').value), Number($('c2').value), Number($('x12').value), Number($('x22').value));
+      var r = Revolution.frustum(Number($('m2').value), Number($('c2').value), Number($('x12').value), Number($('x22').value));
       $('r3o').textContent = fmt(r.radius1);
       $('r4o').textContent = fmt(r.radius2);
       $('v2o').innerHTML = '<b>' + fmt(r.value) + '</b>';
@@ -181,7 +181,7 @@
   }
 
   function all() { run1(); run2(); run3(); }
-  ['a1', 'b1', 'c1', 'x11', 'x21', 'msg2', 'c2', 'x12', 'x22', 'a3', 'x13', 'x23'].forEach(function (id) { $(id).addEventListener('input', all); });
+  ['a1', 'b1', 'c1', 'x11', 'x21', 'm2', 'c2', 'x12', 'x22', 'a3', 'x13', 'x23'].forEach(function (id) { $(id).addEventListener('input', all); });
   all();
 })();
 </script>
