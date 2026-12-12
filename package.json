@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-volume-of-revolution",
+  "version": "1.0.0",
+  "description": "Volumes of revolution in Arabic: a curve turned about the x axis, a line turned into a cone or a cylinder, and a shell about the y axis, each checked against a numerical integral",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["maths", "calculus", "volume", "revolution", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
