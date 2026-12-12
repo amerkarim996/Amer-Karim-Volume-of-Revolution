@@ -93,6 +93,16 @@ test('the library loads in a bare context with no module', () => {
   near(sandbox.Revolution.frustum(0, 2, 0, 3).value, 12 * Math.PI);
 });
 
+test('no id appears twice on the page', () => {
+  const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const seen = new Set();
+  for (const id of ids) {
+    assert.ok(!seen.has(id), `duplicate id ${id}`);
+    seen.add(id);
+  }
+});
+
 test('the page loads the same library and does not integrate itself', () => {
   const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(page, /<script src="lib\.js\?v=\d+[a-z]?"><\/script>/);
